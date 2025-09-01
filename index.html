@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Math Quiz</h1>
+        <form id="quiz-form">
+            <!-- Question 2 will be moved below question 1 -->
+            <div class="question" id="question-1">
+                <h2>1. What is the slope of the line segment connecting the points (-3, 4) and (2, 6)?</h2>
+                <canvas id="graph-canvas" width="400" height="400"></canvas>
+                <div class="choices">
+                    <label><input type="radio" name="q1" value="0.4"> 0.4</label><br>
+                    <label><input type="radio" name="q1" value="0.5"> 0.5</label><br>
+                    <label><input type="radio" name="q1" value="2"> 2</label><br>
+                    <label><input type="radio" name="q1" value="0.25"> 0.25</label><br>
+                </div>
+            </div>
+            <div class="question" id="question-2">
+                <h2>2. What is the slope of the line given by the equation 5x + y = 7?</h2>
+                <div class="choices">
+                    <label><input type="radio" name="q2" value="-5"> -5</label><br>
+                    <label><input type="radio" name="q2" value="5"> 5</label><br>
+                    <label><input type="radio" name="q2" value="1/5"> 1/5</label><br>
+                    <label><input type="radio" name="q2" value="-1/5"> -1/5</label><br>
+                </div>
+            </div>
+            <div class="question" id="question-3">
+                <h2>3. Consider the graph of the equation y = 7x + 3 below. What is the sign of the slope?</h2>
+                <canvas id="graph3-canvas" width="400" height="400"></canvas>
+                <div class="choices">
+                    <label><input type="radio" name="q3" value="positive"> Positive</label><br>
+                    <label><input type="radio" name="q3" value="negative"> Negative</label><br>
+                    <label><input type="radio" name="q3" value="zero"> 0</label><br>
+                    <label><input type="radio" name="q3" value="undefined"> Undefined</label><br>
+                </div>
+            </div>
+            <div class="question" id="question-4">
+                <h2>4. Does the point (2, 9) exist on the line y = 3x + 4?</h2>
+                <div class="choices">
+                    <label><input type="radio" name="q4" value="yes"> Yes</label><br>
+                    <label><input type="radio" name="q4" value="no"> No</label><br>
+                </div>
+            </div>
+            <div class="question" id="question-5">
+                <h2>5. What is the slope of the line segment connecting the points (6, 9) and (-7, 8)?</h2>
+                <input type="text" name="q5" id="q5" placeholder="Enter your answer" autocomplete="off">
+            </div>
+            </div>
+            </div>
+            <button type="button" id="submit-btn">Submit Quiz</button>
+        </form>
+        <div id="results" style="display:none;"></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    // Fill background with a grid of stationary leaves
+    function createLeafGrid() {
+        const leafSize = 48;
+        const spacing = 80; // space between leaves
+        const cols = Math.ceil(window.innerWidth / spacing);
+        const rows = Math.ceil(window.innerHeight / spacing);
+        // Get container position
+        const container = document.querySelector('.container');
+        const rect = container.getBoundingClientRect();
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                // Calculate leaf position
+                const left = x * spacing;
+                const top = y * spacing;
+                // Skip if inside the container column
+                if (
+                    left + leafSize > rect.left &&
+                    left < rect.right &&
+                    top + leafSize > rect.top &&
+                    top < rect.bottom
+                ) {
+                    continue;
+                }
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.style.left = left + 'px';
+                leaf.style.top = top + 'px';
+                leaf.style.opacity = 0.13 + Math.random() * 0.13;
+                leaf.style.animation = 'none';
+                document.body.appendChild(leaf);
+            }
+        }
+    }
+    createLeafGrid();
+    window.addEventListener('resize', () => {
+        document.querySelectorAll('.leaf').forEach(e => e.remove());
+        createLeafGrid();
+    });
+    </script>
+</body>
+</html>

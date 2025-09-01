@@ -1,0 +1,110 @@
+/* Confetti style */
+.confetti {
+    box-shadow: 0 2px 8px rgba(60, 80, 60, 0.10);
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+}
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e6f2e6 0%, #c1e1c1 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #f8faf7;
+    padding: 28px 28px 32px 28px;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(60, 80, 60, 0.12);
+    border: 2px solid #b7cbb7;
+}
+h1 {
+    text-align: center;
+    color: #4b6b4b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: 1px;
+}
+.question {
+    margin-bottom: 28px;
+    background: rgba(200, 220, 200, 0.18);
+    border-radius: 10px;
+    padding: 18px 16px 10px 16px;
+    border: 1px solid #dbeedb;
+}
+.choices label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+    color: #3d5c3d;
+    font-size: 1.08rem;
+    border-radius: 6px;
+    padding: 4px 8px;
+    transition: background 0.2s;
+}
+.choices label:hover {
+    background: #e6f2e6;
+}
+#graph-canvas, #drag-graph-canvas, #graph3-canvas {
+    display: block;
+    margin: 16px auto 24px auto;
+    background: #f4f8f4;
+    border: 1.5px solid #b7cbb7;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(60, 80, 60, 0.07);
+    cursor: crosshair;
+}
+#submit-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    background: #7ca982;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(60, 80, 60, 0.08);
+    transition: background 0.2s;
+}
+#submit-btn:hover {
+    background: #5e8c61;
+}
+#results {
+    margin-top: 28px;
+    padding: 18px;
+    background: #e6f2e6;
+    border: 1.5px solid #b7cbb7;
+    border-radius: 8px;
+    font-size: 1.13rem;
+    color: #2e4d2e;
+    box-shadow: 0 2px 8px rgba(60, 80, 60, 0.07);
+}
+input[type="text"] {
+    padding: 8px 12px;
+    border: 1.5px solid #b7cbb7;
+    border-radius: 6px;
+    font-size: 1.08rem;
+    background: #f4f8f4;
+    color: #3d5c3d;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    width: 180px;
+    box-sizing: border-box;
+}
+/* Cute background: floating leaves */
+.leaf {
+    position: fixed;
+    width: 48px;
+    height: 48px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1fab7.png') no-repeat center/contain;
+    pointer-events: none;
+    z-index: 0;
+    animation: none !important;
+}
